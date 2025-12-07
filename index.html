@@ -446,14 +446,14 @@
         const numSongsInput = document.getElementById('numSongs');
         const messageInput = document.getElementById('message');
         const charCount = document.getElementById('charCount');
-        const previewTitle = document.getElementById('previewTitle');
-        const previewSongs = document.getElementById('previewSongs');
+        const previewTitle = null; // cassette removed
+        const previewSongs = null; // cassette removed
         const songUploadContainer = document.getElementById('songUploadContainer');
         const songsList = document.getElementById('songsList');
         const createBtn = document.getElementById('createBtn');
         const processing = document.getElementById('processing');
-        const reel1 = document.getElementById('reel1');
-        const reel2 = document.getElementById('reel2');
+        const reel1 = null; // cassette removed
+        const reel2 = null; // cassette removed
 
         titleInput.addEventListener('input', updatePreview);
         messageInput.addEventListener('input', () => {
@@ -509,7 +509,7 @@
 
         function updatePreview() {
             const title = titleInput.value || 'Your Mixtape';
-            previewTitle.textContent = title;
+            if (previewTitle) previewTitle.textContent = title;
             const numSongs = parseInt(numSongsInput.value);
             let uploadedCount = 0;
 
@@ -520,7 +520,7 @@
                 }
             }
 
-            previewSongs.textContent = `${uploadedCount}/${numSongs} songs`;
+            if (previewSongs) previewSongs.textContent = `${uploadedCount}/${numSongs} songs`;
         }
 
         async function createMixtape() {
@@ -548,8 +548,8 @@
 
             createBtn.disabled = true;
             processing.classList.add('active');
-            reel1.classList.add('active');
-            reel2.classList.add('active');
+            if (reel1) reel1.classList.add('active');
+            if (reel2) reel2.classList.add('active');
 
             try {
                 const combinedAudio = await combineAudioFiles(audioFiles);
@@ -560,8 +560,8 @@
             } finally {
                 createBtn.disabled = false;
                 processing.classList.remove('active');
-                reel1.classList.remove('active');
-                reel2.classList.remove('active');
+                if (reel1) reel1.classList.remove('active');
+                if (reel2) reel2.classList.remove('active');
             }
         }
 
